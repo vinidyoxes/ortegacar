@@ -95,6 +95,18 @@ header {
   text-decoration: none;
   text-align: center;
 }
+:is(.nav-cta, .button)[href^="https://api.whatsapp.com/"] {
+  gap: 0.5rem;
+}
+:is(.nav-cta, .button)[href^="https://api.whatsapp.com/"]::before {
+  content: "";
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  background-color: currentColor;
+  mask: url("/site/img/whatsapp.svg") center / contain no-repeat;
+  forced-color-adjust: none;
+}
 .hero {
   background-image:
     linear-gradient(115deg, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.62)),

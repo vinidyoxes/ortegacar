@@ -102,6 +102,18 @@
 .home-button-outline { border-color: #81878c; color: var(--home-ink); }
 .home-button-outline:hover { background: var(--home-white); }
 
+.home-button[href^="https://api.whatsapp.com/"] { gap: 0.5rem; }
+
+:is(.home-button, .btn-ghost, .wpp-btn)[href^="https://api.whatsapp.com/"]::before {
+  content: "";
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  background-color: currentColor;
+  mask: url("/site/img/whatsapp.svg") center / contain no-repeat;
+  forced-color-adjust: none;
+}
+
 .home-hero {
   position: relative;
   isolation: isolate;

@@ -47,6 +47,7 @@
     gtag('config', 'AW-17861946155');
     gtag('config', 'G-6C7499P15B');
   </script>
+  <script defer src="/site/analytics.js"></script>
 
   <script type="application/ld+json">
   {
@@ -636,12 +637,6 @@
         var method = leadType.indexOf('whatsapp_') === 0 ? 'whatsapp' : 'phone';
 
         window.clarity('event', method + '_click');
-        window.gtag('event', 'generate_lead', {
-          method: method,
-          lead_type: leadType,
-          page_path: window.location.pathname,
-          link_url: link.href
-        });
 
         if (leadType.indexOf('whatsapp_') === 0) {
           reportWhatsAppConversion();

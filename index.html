@@ -404,6 +404,7 @@ body { font-family: var(--body); background: var(--carbon); color: var(--white);
   background: var(--carbon4);
   overflow: hidden;
   position: relative;
+  min-inline-size: 0;
 }
 
 .loc-map > iframe {
@@ -420,12 +421,6 @@ body { font-family: var(--body); background: var(--carbon); color: var(--white);
   gap: 14px;
   flex-wrap: wrap;
   padding: 28px 0 0;
-}
-
-@media (max-width: 900px) {
-  .loc-grid { grid-template-columns: 1fr; height: auto; }
-  .loc-fachada { height: 280px; }
-  .loc-map  { height: 300px; }
 }
 
 /* ─── ANIMAÇÕES ─── */
@@ -445,7 +440,7 @@ body { font-family: var(--body); background: var(--carbon); color: var(--white);
   }
 
   .loc-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
   }
 
@@ -485,7 +480,10 @@ body { font-family: var(--body); background: var(--carbon); color: var(--white);
   }
 
   .loc-fachada { height: 220px; }
-  .loc-map     { height: 260px; }
+  .loc-map {
+    height: auto;
+    aspect-ratio: 1;
+  }
 
   .loc-address { padding: 14px 16px; }
   .loc-address-val { font-size: 12px; }

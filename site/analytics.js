@@ -9,6 +9,15 @@
     });
   }
 
+  if (document.body.dataset.analytics === 'ctas') {
+    document.addEventListener('click', (evento) => {
+      const link = evento.target.closest?.('a[data-evento-ga]');
+      if (!link) return;
+      registrarEvento(link.dataset.eventoGa, { local_clique: link.dataset.conversion });
+    });
+    return;
+  }
+
   const linksDeContato = [
     'a[href^="https://api.whatsapp.com/"]',
     'a[href^="https://wa.me/"]',
